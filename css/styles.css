@@ -1,0 +1,336 @@
+/* ============================================================
+   Стили сайта-приглашения на свадьбу
+   Тема: ночное звёздное небо + тёплый золотой акцент
+   ============================================================ */
+
+:root {
+  /* Тёмные ночные синие оттенки (фон) */
+  --sky-900: #0a1128;
+  --sky-800: #101a3a;
+  --sky-700: #1a2a52;
+  --sky-600: #2a3f6e;
+  --sky-500: #40598c;
+  --sky-400: #647cab;
+  /* Светлые «лунные» тона */
+  --sky-300: #9fb2d6;
+  --sky-200: #c3d0e8;
+  --sky-100: #e3e9f6;
+  --gold:    #e0bc7a;
+  /* Основной цвет текста (светлый, на тёмном фоне) */
+  --ink:     #e6ecf6;
+
+  /* Каллиграфические шрифты */
+  --script:   'Great Vibes', cursive;      /* основной каллиграфический */
+  --display:  'Playfair Display', serif;    /* элегантный заголовочный */
+  --sans:     'Montserrat', sans-serif;      /* вспомогательный текст */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  /* Ночное звёздное небо — тёмный градиент к горизонту */
+  background:
+    radial-gradient(1200px 520px at 50% -5%, rgba(64, 89, 140, .35), transparent 60%),
+    linear-gradient(180deg, var(--sky-900) 0%, var(--sky-800) 55%, var(--sky-700) 100%);
+  background-color: var(--sky-900);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.section { position: relative; padding: 90px 24px; }
+.container { max-width: 960px; margin: 0 auto; text-align: center; }
+
+/* ---------- Декоративное ночное небо: звёзды и луна ---------- */
+.sky { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+
+/* Единый двигающийся слой фона (небо-звёзды + луна + горы) для параллакса */
+.depth {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.depth .stars { position: absolute; inset: 0; }
+
+/* ---------- Силуэты гор на горизонте ---------- */
+.mountains {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 48%;
+  will-change: transform;
+}
+/* Дальний слой гор (чуть светлее, больше вершин) */
+.mountains .m-layer--far {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 100%;
+  background: var(--sky-700);
+  clip-path: polygon(
+    0% 100%, 0% 72%, 8% 58%, 14% 64%, 22% 40%, 29% 62%,
+    36% 52%, 43% 66%, 50% 34%, 57% 62%, 64% 47%, 72% 60%,
+    80% 38%, 88% 64%, 94% 55%, 100% 62%, 100% 100%
+  );
+  opacity: .5;
+}
+/* Ближний слой гор (темнее, ближе к зрителю) */
+.mountains .m-layer--near {
+  position: absolute;
+  left: 0; right: 0; bottom: -6%;
+  height: 82%;
+  background: var(--sky-900);
+  clip-path: polygon(
+    0% 100%, 0% 78%, 10% 66%, 18% 74%, 27% 52%, 35% 70%,
+    45% 62%, 54% 76%, 62% 60%, 72% 72%, 82% 50%, 91% 70%, 100% 62%, 100% 100%
+  );
+  opacity: .95;
+}
+
+/* Звёзды генерируются скриптом в контейнере .sky */
+.sky .star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: .7;
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.sky .star--gold { background: var(--gold); }
+
+/* Луна с мягким свечением */
+.sky .moon {
+  position: absolute;
+  top: 8%; right: 9%;
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fff, #e8eefb 62%, #cdd9f0);
+  box-shadow: 0 0 40px 12px rgba(222, 232, 252, .35);
+}
+/* Кратер (пятно) на Луне */
+.sky .moon::after {
+  content: "";
+  position: absolute; top: 24px; left: 40px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(180, 196, 228, .5);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: .15; transform: scale(.7); }
+  50%      { opacity: .9;  transform: scale(1.15); }
+}
+
+/* ---------- Основной контент выше звёзд (тёмная лёгкая подложка для читаемости) ---------- */
+.content { position: relative; z-index: 3; }
+.content::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(1200px 800px at 50% 40%, rgba(10, 17, 40, .18), rgba(10, 17, 40, .5) 100%);
+}
+
+/* ---------- Разделитель ---------- */
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin: 26px auto; color: var(--gold);
+}
+.ornament .line { height: 1px; width: 70px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.ornament .line:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+.ornament svg { display: block; }
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 40px 24px;
+}
+.hero .kicker {
+  font-family: var(--sans);
+  letter-spacing: 4px; text-transform: uppercase; font-size: 13px;
+  color: var(--gold); opacity: .9;
+}
+.hero h1.script {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(52px, 11vw, 118px);
+  color: var(--sky-100);
+  margin: 10px 0 4px;
+  line-height: 1.05;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, .55);
+}
+.hero h1.script .amp {
+  color: var(--gold);
+  text-shadow: 0 2px 12px rgba(224, 188, 122, .5);
+}
+.hero .subtitle {
+  font-family: var(--display);
+  font-size: clamp(20px, 4vw, 30px);
+  color: var(--sky-200);
+  letter-spacing: 1px;
+}
+.hero .date-top {
+  margin-top: 26px;
+  font-family: var(--display);
+  font-size: 20px;
+  color: var(--gold);
+}
+.scroll-hint {
+  margin-top: 48px;
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--sky-300);
+}
+.scroll-hint .chevron { animation: bounce 2s infinite; margin-top: 6px; color: var(--gold); }
+
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+/* ---------- Монограмма ---------- */
+.monogram-ring { width: 190px; height: 190px; margin: 0 auto 30px; position: relative; }
+.monogram-ring circle.outer { stroke: var(--gold); stroke-width: 1; fill: none; }
+.monogram-ring .inner-lines { stroke: var(--sky-300); stroke-width: .6; fill: none; }
+.monogram-text {
+  font-family: var(--script);
+  font-size: 58px; font-weight: 400;
+  fill: var(--sky-100);
+  dominant-baseline: central; text-anchor: middle;
+}
+.monogram-inner {
+  font-family: var(--sans);
+  font-size: 10px; letter-spacing: 3px;
+  fill: var(--gold); text-anchor: middle;
+}
+
+/* ---------- Заголовки секций ---------- */
+.section-title {
+  font-family: var(--script);
+  font-size: clamp(46px, 7vw, 66px);
+  font-weight: 400;
+  color: var(--sky-100);
+  text-shadow: 0 3px 22px rgba(0, 0, 0, .5);
+}
+.section-sub {
+  font-family: var(--display);
+  font-size: 18px; color: var(--sky-200);
+  max-width: 620px; margin: 6px auto 0;
+}
+
+/* ---------- Молодожёны ---------- */
+.couple {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
+  gap: 50px; margin-top: 50px;
+}
+.person { width: 250px; }
+.person .avatar {
+  width: 180px; height: 180px; margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--sky-600), var(--sky-800));
+  border: 3px solid var(--gold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35), inset 0 0 30px rgba(201, 164, 106, .12);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--script); font-size: 60px; font-weight: 400; color: var(--gold);
+  position: relative;
+  overflow: hidden;
+}
+/* Фотография внутри круглого аватара */
+.person .avatar .avatar-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.person .avatar::after {
+  content: "♡";
+  position: absolute; bottom: 4px; right: 6px;
+  color: var(--gold); font-size: 26px; opacity: .8;
+}
+.center-heart {
+  font-family: var(--script); font-size: 54px; color: var(--gold);
+  padding-bottom: 40px; line-height: 1;
+}
+.person h3 {
+  font-family: var(--display); font-size: 30px; color: var(--sky-100); margin-top: 18px;
+}
+.person p { font-size: 13.5px; color: var(--sky-300); margin-top: 8px; font-weight: 300; }
+.person .role { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+
+/* ---------- Таймер ---------- */
+.countdown { display: flex; justify-content: center; gap: 22px; margin-top: 46px; flex-wrap: wrap; }
+.time-box {
+  width: 120px; padding: 22px 10px;
+  background: rgba(16, 26, 58, .55);
+  border: 1px solid rgba(160, 178, 214, .4);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(6px);
+}
+.time-box .num {
+  font-family: var(--display); font-size: 50px; font-weight: 600;
+  color: var(--sky-100); line-height: 1;
+}
+.time-box .label {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-top: 8px;
+}
+.countdown-note { margin-top: 22px; font-family: var(--display); font-size: 17px; color: var(--ink); opacity: .85; }
+
+/* ---------- Место проведения ---------- */
+.venue-card {
+  max-width: 520px; margin: 40px auto 0;
+  background: rgba(16, 26, 58, .55);
+  border: 1px solid rgba(160, 178, 214, .35);
+  border-radius: 24px;
+  padding: 44px 32px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+/* Фотография ресторана — вся картинка целиком (без обрезки) */
+.venue-card .venue-img {
+  display: block;
+  width: calc(100% + 64px);   /* выходит за боковые отступы карточки */
+  margin: -44px -32px 26px;    /* заполняет верх карточки до краёв */
+  max-height: 340px;           /* не даёт слишком вытянуться на широких экранах */
+  object-fit: contain;
+  background: #0c1430;         /* подложка на случай пустых полей */
+}
+.venue-card .pin { color: var(--gold); margin-bottom: 8px; }
+.venue-card h3 { font-family: var(--display); font-size: 30px; color: var(--sky-100); }
+.venue-card .address { color: var(--sky-300); margin-top: 8px; font-size: 15px; }
+.venue-card .time-line { color: var(--gold); margin-top: 6px; font-family: var(--display); font-size: 18px; }
+.btn {
+  display: inline-block; margin-top: 26px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--sans); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+  text-decoration: none;
+  transition: all .3s ease;
+  background: transparent;
+}
+.btn:hover { background: var(--gold); color: var(--sky-900); box-shadow: 0 8px 20px rgba(224, 188, 122, .45); }
+
+/* ---------- Футер ---------- */
+footer { padding: 70px 24px 40px; text-align: center; }
+footer .thanks {
+  font-family: var(--script); font-size: clamp(40px, 6vw, 56px);
+  font-weight: 400; color: var(--sky-100);
+  text-shadow: 0 3px 22px rgba(0, 0, 0, .5);
+}
+footer .sig { font-family: var(--display); font-size: 20px; color: var(--sky-200); margin-top: 14px; }
+footer .meta { margin-top: 30px; font-size: 12px; color: var(--sky-400); letter-spacing: 1px; }
+
+/* ---------- Анимации появления ---------- */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 640px) {
+  .section { padding: 60px 18px; }
+  .couple .center-heart { display: none; }
+  .time-box { width: 96px; padding: 16px 8px; }
+  .time-box .num { font-size: 38px; }
+  .venue-card .venue-img { max-height: 240px; }
+}
